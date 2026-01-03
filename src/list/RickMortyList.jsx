@@ -8,7 +8,7 @@ export function RickMortyList({list}) {
     const [choseItem, setChoseItem] = useState(null);
 
     useEffect(() => {
-        const listener = (e) => setChoseItem(e.target.id);
+        const listener = (e) => setChoseItem(e.currentTarget.id);
         listRef.current?.addEventListener('click', listener);
         return () => listRef.current?.removeEventListener('click', listener);
     }, [])
@@ -29,7 +29,7 @@ export function RickMortyList({list}) {
             <ul ref={listRef} className='list'>
                 {list.slice(page * listSize, page * listSize + listSize).map(item => {
                     return <li className='list__item' id={item.id} key={item.id}>
-                        <img id={item.id} src={item.image} alt={item.name} className='img'/>
+                        <img src={item.image} alt={item.name} className='img'/>
                         {item.name}
                     </li>
                 })}
